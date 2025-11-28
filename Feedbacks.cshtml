@@ -1,0 +1,38 @@
+@model List<CenaTribute.Models.Feedback>
+@{
+    ViewData["Title"] = "View Feedback";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="section-title" style="margin: 0;">FEEDBACK MESSAGES</h1>
+            <a href="/Admin" class="btn btn-wwe-outline">Back to Dashboard</a>
+        </div>
+        
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row">
+                @foreach (var feedback in Model)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="wwe-card">
+                            <h5 style="color: var(--wwe-blue);">@feedback.Name</h5>
+                            <p class="text-muted"><i class="bi bi-envelope"></i> @feedback.Email</p>
+                            <p class="text-muted"><i class="bi bi-calendar"></i> @feedback.Date.ToString("MMM dd, yyyy")</p>
+                            <hr style="border-color: var(--wwe-red);">
+                            <p>@feedback.Message</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center">
+                <p class="lead">No feedback messages yet.</p>
+            </div>
+        }
+    </div>
+</section>
+

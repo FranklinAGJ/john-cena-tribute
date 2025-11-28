@@ -1,0 +1,42 @@
+@model CenaTribute.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="@(string.IsNullOrEmpty(Model.ImagePath) ? "https://via.placeholder.com/500x500/dc0000/ffffff?text=WWE+Product" : Model.ImagePath)" 
+                     alt="@Model.Name" 
+                     class="img-fluid rounded" 
+                     style="border: 4px solid var(--wwe-red); width: 100%;"
+                     onerror="this.src='https://via.placeholder.com/500x500/dc0000/ffffff?text=WWE+Product'">
+            </div>
+            <div class="col-md-6">
+                <h1 style="color: var(--wwe-blue);">@Model.Name</h1>
+                <p class="text-muted">Category: @Model.Category</p>
+                <p class="product-price" style="font-size: 2.5rem;">₹@Model.Price.ToString("F0")</p>
+                <hr style="border-color: var(--wwe-red);">
+                <h4>Description</h4>
+                <p>@Model.Description</p>
+                
+                <form asp-action="AddToCart" method="post" class="mt-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@Model.ProductId">
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="10" style="max-width: 100px;">
+                    </div>
+                    <button type="submit" class="btn btn-wwe btn-lg">
+                        <i class="bi bi-cart-plus"></i> Add to Cart
+                    </button>
+                </form>
+                
+                <div class="mt-4">
+                    <a href="/Products" class="btn btn-wwe-outline">Back to Products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

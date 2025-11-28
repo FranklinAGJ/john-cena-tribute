@@ -1,0 +1,37 @@
+@model List<CenaTribute.Models.CenaFanMessage>
+@{
+    ViewData["Title"] = "Fan Messages";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="section-title" style="margin: 0;">FAN MESSAGES FOR JOHN CENA</h1>
+            <a href="/Admin" class="btn btn-wwe-outline">Back to Dashboard</a>
+        </div>
+        
+        @if (Model != null && Model.Count > 0)
+        {
+            <div class="row">
+                @foreach (var message in Model)
+                {
+                    <div class="col-md-6 mb-4">
+                        <div class="wwe-card">
+                            <h5 style="color: var(--wwe-blue);"><i class="bi bi-person-fill"></i> @message.Name</h5>
+                            <p class="text-muted"><i class="bi bi-calendar"></i> @message.Date.ToString("MMM dd, yyyy HH:mm")</p>
+                            <hr style="border-color: var(--wwe-red);">
+                            <p>@message.Message</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center">
+                <p class="lead">No fan messages yet.</p>
+            </div>
+        }
+    </div>
+</section>
+
